@@ -71,6 +71,30 @@ If a disk space alert fires then we are running out of EBS storage.
   - can they be removed?
 - If we're running out of storage you can increase the capacity of the EBS volume by adjusting the [opensearch variables in terraform][terraform-vars].
 
+### High traffic
+
+We monitor and alert on exceptionally high traffic to search-api. We have the following alert configured:
+
+- [SearchApiHighTraffic][high-traffic-alert] (__Warning__) the rate of search requests has gone over 10,000 requests per minute
+
+#### Possible causes and steps to take in the event of a high traffic alert being triggered
+
+Check the [rate of usage panel on the GOV.UK Search API V1 grafana dashboard][usage-panel] to identify whether the alert
+was caused by a sustained increase or a spike in traffic.
+
+If the alert was caused by a sustained increase in traffic, check the [rest of the dashboard][search-api-dashboard] to
+see whether the high traffic coincided with an increase in errors or latency. If so, you may need to increase
+resources [for search-api][search-api-resources], or [for OpenSearch][terraform-vars]. Other possible actions to take
+(even if the application looks healthy) include:
+
+- Using [Kibana][kibana] to inspect where the highest proportion of requests are coming from. Consider increasing
+  caching for those requests.
+- Adjusting the [alert threshold][traffic-alert-threshold] to reflect the new normal.
+
+If the alert was caused by a sudden spike in traffic, use [Kibana][kibana] to inspect request paths, IPs, user agents
+and referrers to distinguish legitimate demand, crawlers, bots or an attack. Consider blocking traffic using the CDN/WAF
+where appropriate.
+
 ## Monitoring and alerting tools
 
 ### Sentry
@@ -104,3 +128,7 @@ The [GOV.UK Search API v1 Grafana dashboard][search-api-dashboard] visualizes co
 [fix-cluster-guide]: ./opensearch-cluster-health.html#fixing-issues-with-the-cluster
 [diskspace-panel]: https://grafana.eks.production.govuk.digital/d/emvd8hx/gov-uk-search-api-v1?viewPanel=panel-29
 [terraform-vars]: https://github.com/alphagov/govuk-infrastructure/blob/main/terraform/variables/production/search-opensearch.tfvars#L23
+[high-traffic-alert]: https://github.com/alphagov/govuk-helm-charts/blob/main/charts/monitoring-config/rules/search_api_alerts.yaml#L173-L190
+[usage-panel]: https://grafana.eks.production.govuk.digital/d/emvd8hx/gov-uk-search-api-v1?viewPanel=panel-5
+[search-api-resources]: https://github.com/alphagov/govuk-helm-charts/blob/main/charts/app-config/values-production.yaml#L2893-L2899
+[traffic-alert-threshold]: https://github.com/alphagov/govuk-helm-charts/blob/main/charts/monitoring-config/rules/search_api_alerts.yaml#L179
