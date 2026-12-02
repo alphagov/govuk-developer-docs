@@ -1,6 +1,6 @@
 ---
 owner_slack: "#govuk-search"
-title: SearchAPI and Opensearch alerts and monitoring
+title: SearchAPI and OpenSearch alerts and monitoring
 layout: manual_layout
 parent: "/manual.html"
 section: Search on GOV.UK
@@ -8,7 +8,7 @@ related_repos: [search-api]
 type: learn
 ---
 
-As described in [GOV.UK Search: How it works][how-search-works] there are two search stacks on GOV.UK. This page includes information on the monitoring and alerting for Search API and its Opensearch cluster.
+As described in [GOV.UK Search: How it works][how-search-works] there are two search stacks on GOV.UK. This page includes information on the monitoring and alerting for Search API and its OpenSearch cluster.
 
 ## Dashboard
 
@@ -28,7 +28,7 @@ We monitor and alert on Search API success rates. There are currently two Alertm
 
 - If search-api has recently been deployed and is returning errors, it may require a rollback.
 - Search-api is heavily dependent on OpenSearch. If search-api is showing a high number of errors, it could indicate an issue with the OpenSearch
-  cluster health, or a disk space issue. See the [Opensearch alerts runbook](#possible-causes-and-steps-to-take-in-the-event-of-an-opensearch-alert-being-triggered) for debugging steps.
+  cluster health, or a disk space issue. See the [OpenSearch alerts runbook](#possible-causes-and-steps-to-take-in-the-event-of-an-opensearch-alert-being-triggered) for debugging steps.
 - For further diagnosis of issues, check the issue reports in [Sentry][sentry-issues] and/or the logs in [Kibana][kibana].
 
 ### Latency alerts
@@ -43,11 +43,11 @@ We monitor and alert on Search API latency. There is currently one alert configu
 - Search-api is heavily dependent on OpenSearch. If the latency panels on the
   [GOV.UK Search API v1 Grafana dashboard][search-api-dashboard] are showing that OpenSearch latency
   has also increased compared to the baseline, it could indicate an issue with OpenSearch.
-  See [Opensearch Cluster Health manual][fix-cluster-guide] for steps to take to fix issues with the cluster.
+  See [OpenSearch Cluster Health manual][fix-cluster-guide] for steps to take to fix issues with the cluster.
 
-### Opensearch alerts
+### OpenSearch alerts
 
-We monitor and alert on Opensearch health. We have the following alerts configured:
+We monitor and alert on OpenSearch health. We have the following alerts configured:
 
 - [SearchApiOpensearchClusterStatusRed][status-red-alert] (__Critical__) cluster status is RED for 5 minutes
 
@@ -59,17 +59,17 @@ We monitor and alert on Opensearch health. We have the following alerts configur
 
 - [SearchApiOpensearchDiskSpace][diskspace-warning-alert] (__Warning__) disk space has dropped below 30% for 10 minutes
 
-#### Possible causes and steps to take in the event of an opensearch alert being triggered
+#### Possible causes and steps to take in the event of an OpenSearch alert being triggered
 
-Check the [Opensearch cluster status panel on the GOV.UK Search API V1 grafana dashboard][cluster-status-panel] to see the cluster status history. See [Opensearch Cluster Health][fix-cluster-guide] for steps to take in the event that an SearchApiOpensearchClusterStatus alert fires.
+Check the [OpenSearch cluster status panel on the GOV.UK Search API V1 grafana dashboard][cluster-status-panel] to see the cluster status history. See [OpenSearch Cluster Health][fix-cluster-guide] for steps to take in the event that an SearchApiOpensearchClusterStatus alert fires.
 
 If a disk space alert fires then we are running out of EBS storage.
 
-- Check the [Opensearch - Percent disk space free Grafana dashboard panel][diskspace-panel] to see if this is just a blip or if we're genuinely running out of space
+- Check the [OpenSearch - Percent disk space free Grafana dashboard panel][diskspace-panel] to see if this is just a blip or if we're genuinely running out of space
 - If there's been a sudden drop in free disk space investigate where the documents have come from:
   - have they been added in error?
   - can they be removed?
-- If we're running out of storage you can increase the capacity of the EBS volume by adjusting the [opensearch variables in terraform][terraform-vars].
+- If we're running out of storage you can increase the capacity of the EBS volume by adjusting the [OpenSearch variables in terraform][terraform-vars].
 
 ### High traffic
 
