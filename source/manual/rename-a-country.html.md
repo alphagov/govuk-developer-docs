@@ -131,7 +131,7 @@ Each subscriber list also has a "slug", which appears in the query params of the
 
 ### 6. Update Specialist Publisher
 
-1. Create and deploy pull requests for schemas in publishing api ([example](https://github.com/alphagov/publishing-api/pull/2712)) and Specialist Publisher ([example](https://github.com/alphagov/specialist-publisher/pull/2592)) to support both countries temporarily (during the data migration).
+1. Create and deploy a pull request for Specialist Publisher ([example](https://github.com/alphagov/specialist-publisher/pull/2592)) to support both countries temporarily during the data migration.
 
 2. Run the rake task to republish any updated finders. At time of writing the ones which contain country names are `export_health_certificates`, `international_development_funds` and `research_and_development_outputs` but you should check which need to be updated and run one publish task for each of them e.g.
   * `publishing_api:publish_finder[export_health_certificates]`
@@ -145,7 +145,7 @@ Each subscriber list also has a "slug", which appears in the query params of the
    * [International Development Funds](https://www.integration.publishing.service.gov.uk/international-development-funding?cachebust=123)
    * [Research for Development Outputs](https://www.integration.publishing.service.gov.uk/research-for-development-outputs?cachebust=123).
 
-5. Create and deploy another pull request for content schemas in publishing api ([example](https://github.com/alphagov/publishing-api/pull/2713)) and Specialist Publisher ([example](https://github.com/alphagov/specialist-publisher/pull/2593)) to remove support for the old country.
+5. Create and deploy another pull request for Specialist Publisher ([example](https://github.com/alphagov/specialist-publisher/pull/2593)) to remove support for the old country.
 
 6. Re-publish the finders again, as above.
 
