@@ -151,6 +151,10 @@ Each subscriber list also has a "slug", which appears in the query params of the
 
 7. Re-publish the finders again, as above.
 
-8. Run the rake task `data_migration:update_subscriber_list_tag[field,old_country_slug,new_country_slug]` to update the matching criteria for any subscriber lists in Email Alert API with keys of:
-   * `location`
-   * `destination_country`
+8. Run the rake task `data_migration:update_subscriber_list_tag[key,old_country_slug,new_country_slug]` to update the matching criteria for any subscriber lists in Email Alert API.
+
+The `key` argument relates to the above finders and the fields(keys) within them. You will need to check the names of the fields which reference a country and run this task once per field and country combination. For example in the above finder schemas the fields used are:
+
+* `destination_country` - in [export_health_certificates.json](https://github.com/alphagov/specialist-publisher/blob/main/lib/documents/schemas/export_health_certificates.json#L931)
+* `location` - in [international_development_funds.json](https://github.com/alphagov/specialist-publisher/blob/main/lib/documents/schemas/international_development_funds.json#L830)
+* `country` - in [research_for_development_outputs.json](https://github.com/alphagov/specialist-publisher/blob/main/lib/documents/schemas/research_for_development_outputs.json#L805)
