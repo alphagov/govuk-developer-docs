@@ -14,6 +14,7 @@ Renaming a country affects these pages:
 
 * https://www.gov.uk/export-health-certificates (country filter)
 * https://www.gov.uk/international-development-funding (country filter)
+* https://www.gov.uk/research-for-development-outputs (country filter)
 * https://www.gov.uk/foreign-travel-advice/`<country_slug>`
 * https://www.gov.uk/world/`<country_slug>`
 * https://www.gov.uk/world/`<country_slug>`/news
