@@ -133,22 +133,24 @@ Each subscriber list also has a "slug", which appears in the query params of the
 
 1. Create and deploy a pull request for Specialist Publisher ([example](https://github.com/alphagov/specialist-publisher/pull/2592)) to support both countries temporarily during the data migration.
 
-2. Run the rake task to republish any updated finders. At time of writing the ones which contain country names are `export_health_certificates`, `international_development_funds` and `research_and_development_outputs` but you should check which need to be updated and run one publish task for each of them e.g.
-  * `publishing_api:publish_finder[export_health_certificates]`
-  * `publishing_api:publish_finder[international_development_funds]`
-  * `publishing_api:publish_finder[research_for_development_outputs]`
+2. (Optionally) Create a rake task which we will use to run all the rake tasks in the following steps. Now that we run rake tasks via the JobRequest system, it can be helpful to create one rake task which runs several rake tasks inside, to reduce the number of Job approvals that you need. [An example temporary rake task](https://github.com/alphagov/specialist-publisher/commit/70d3588da23ac6da3282bc42510cef999855f625) which just runs other rake tasks.
 
-3. Run the rake task `rename_country:all[old_country_slug,new_country_slug]` to republish all the relevant documents.
+3. Run the rake task to republish any updated finders. At time of writing the ones which contain country names are `export_health_certificates`, `international_development_funds` and `research_for_development_outputs` but you should check which need to be updated and run one publish task for each of them e.g.
+   * `publishing_api:publish_finder[export_health_certificates]`
+   * `publishing_api:publish_finder[international_development_funds]`
+   * `publishing_api:publish_finder[research_for_development_outputs]`
 
-4. Check the country filter options have updated and documents appear with the new country filter set. This could take a few minutes due to the time it takes to republish the finder and all its associated documents.
-   * [Export Health Certificates](https://www.integration.publishing.service.gov.uk/export-health-certificates?cachebust=123).
-   * [International Development Funds](https://www.integration.publishing.service.gov.uk/international-development-funding?cachebust=123)
-   * [Research for Development Outputs](https://www.integration.publishing.service.gov.uk/research-for-development-outputs?cachebust=123).
+4. Run the rake task `rename_country:all[old_country_slug,new_country_slug]` to republish all the relevant documents.
 
-5. Create and deploy another pull request for Specialist Publisher ([example](https://github.com/alphagov/specialist-publisher/pull/2593)) to remove support for the old country.
+5. Check the country filter options have updated and documents appear with the new country filter set. This could take a few minutes due to the time it takes to republish the finder and all its associated documents.
+    * [Export Health Certificates](https://www.integration.publishing.service.gov.uk/export-health-certificates?cachebust=123).
+    * [International Development Funds](https://www.integration.publishing.service.gov.uk/international-development-funding?cachebust=123)
+    * [Research for Development Outputs](https://www.integration.publishing.service.gov.uk/research-for-development-outputs?cachebust=123).
 
-6. Re-publish the finders again, as above.
+6. Create and deploy another pull request for Specialist Publisher ([example](https://github.com/alphagov/specialist-publisher/pull/2593)) to remove support for the old country.
 
-7. Run the rake task `data_migration:update_subscriber_list_tag[field,country_slug,new_country_slug]` to update the matching criteria for any subscriber lists in Email Alert API with keys of:
+7. Re-publish the finders again, as above.
+
+8. Run the rake task `data_migration:update_subscriber_list_tag[field,old_country_slug,new_country_slug]` to update the matching criteria for any subscriber lists in Email Alert API with keys of:
    * `location`
    * `destination_country`
