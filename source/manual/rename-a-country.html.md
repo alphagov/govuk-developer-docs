@@ -24,7 +24,7 @@ Renaming a country affects these pages:
 
 This will update www.gov.uk/foreign-travel-advice/`<country_slug>` to www.gov.uk/foreign-travel-advice/`<new_country_slug>`.
 
-1. Change the relevant name and slug in the `lib/data/countries.yml` file. Keep `content_id` and `email_signup_content_id` the same, and ensure the alphabetical order of the list is respected. [Example](https://github.com/alphagov/travel-advice-publisher/pull/1876/files)
+1. Change the relevant name and slug in the `lib/data/countries.yml` file. Keep `content_id` and `email_signup_content_id` the same, and ensure the alphabetical order of the list is respected. [Example PR](https://github.com/alphagov/travel-advice-publisher/pull/2669/changes) which updates the yaml. You'll notice this also introduces a rake task to run multiple rake tasks in one. Now that we run rake tasks via the JobRequest system, it can be helpful to create one rake task which runs several rake tasks inside, to reduce the number of Job approvals that you need.
 
 2. Deploy Travel Advice Publisher
    * Once the above pull request is ready, [deploy](https://github.com/alphagov/travel-advice-publisher/actions/workflows/deploy.yml) Travel Advice Publisher to update the countries YAML file.
