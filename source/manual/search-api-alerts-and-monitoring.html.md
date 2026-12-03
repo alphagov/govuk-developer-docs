@@ -73,9 +73,9 @@ If a disk space alert fires then we are running out of EBS storage.
 
 ### High traffic
 
-We monitor and alert on exceptionally high traffic to search-api. We have the following alert configured:
+We monitor and alert on exceptionally high search traffic to search-api. We have the following alert configured:
 
-- [SearchApiHighTraffic][high-traffic-alert] (__Warning__) the rate of search requests has gone over 10,000 requests per minute
+- [SearchApiHighSearchTraffic][high-search-traffic-alert] (__Warning__) the rate of search requests to search-api has gone over 10,000 requests per minute
 
 #### Possible causes and steps to take in the event of a high traffic alert being triggered
 
@@ -128,7 +128,7 @@ The [GOV.UK Search API v1 Grafana dashboard][search-api-dashboard] visualizes co
 [fix-cluster-guide]: ./opensearch-cluster-health.html#fixing-issues-with-the-cluster
 [diskspace-panel]: https://grafana.eks.production.govuk.digital/d/emvd8hx/gov-uk-search-api-v1?viewPanel=panel-29
 [terraform-vars]: https://github.com/alphagov/govuk-infrastructure/blob/main/terraform/variables/production/search-opensearch.tfvars#L23
-[high-traffic-alert]: https://github.com/alphagov/govuk-helm-charts/blob/main/charts/monitoring-config/rules/search_api_alerts.yaml#L173-L190
+[high-search-traffic-alert]: https://github.com/alphagov/govuk-helm-charts/blob/main/charts/monitoring-config/rules/search_api_alerts.yaml#L173-L190
 [usage-panel]: https://grafana.eks.production.govuk.digital/d/emvd8hx/gov-uk-search-api-v1?viewPanel=panel-5
 [search-api-resources]: https://github.com/alphagov/govuk-helm-charts/blob/main/charts/app-config/values-production.yaml#L2893-L2899
 [traffic-alert-threshold]: https://github.com/alphagov/govuk-helm-charts/blob/main/charts/monitoring-config/rules/search_api_alerts.yaml#L179
