@@ -4,7 +4,7 @@ title: Rename a country
 parent: "/manual.html"
 layout: manual_layout
 section: Publishing
-related_repos: [travel-advice-publisher, content-tagger, whitehall]
+related_repos: [travel-advice-publisher, content-tagger, whitehall, specialist-publisher, smart-answers, email-alert-api, email-alert-frontend, search-api]
 ---
 > **Note**
 >
@@ -14,6 +14,7 @@ Renaming a country affects these pages:
 
 * https://www.gov.uk/export-health-certificates (country filter)
 * https://www.gov.uk/international-development-funding (country filter)
+* https://www.gov.uk/research-for-development-outputs (country filter)
 * https://www.gov.uk/foreign-travel-advice/`<country_slug>`
 * https://www.gov.uk/world/`<country_slug>`
 * https://www.gov.uk/world/`<country_slug>`/news
@@ -24,20 +25,23 @@ Renaming a country affects these pages:
 
 This will update www.gov.uk/foreign-travel-advice/`<country_slug>` to www.gov.uk/foreign-travel-advice/`<new_country_slug>`.
 
-1. Change the relevant name and slug in the `lib/data/countries.yml` file. Keep `content_id` and `email_signup_content_id` the same, and ensure the alphabetical order of the list is respected. [Example](https://github.com/alphagov/travel-advice-publisher/pull/1876/files)
+1. Change the relevant name and slug in the `lib/data/countries.yml` file. Keep `content_id` and `email_signup_content_id` the same, and ensure the alphabetical order of the list is respected. [Example PR](https://github.com/alphagov/travel-advice-publisher/pull/2669/changes) which updates the yaml. You'll notice this also introduces a rake task to run multiple rake tasks in one. Now that we run rake tasks via the JobRequest system, it can be helpful to create one rake task which runs several rake tasks inside, to reduce the number of Job approvals that you need.
 
 2. Deploy Travel Advice Publisher
    * Once the above pull request is ready, [deploy](https://github.com/alphagov/travel-advice-publisher/actions/workflows/deploy.yml) Travel Advice Publisher to update the countries YAML file.
    * You will see the country has updated in the list in [Travel Advice Publisher](https://travel-advice-publisher.integration.publishing.service.gov.uk/admin)
 
-3. Run Rake tasks with `govuk jobrequest create deploy/travel-advice-publisher  -- rake ...`
+3. Run the following rake tasks using the JobRequest system:
    * Run `country:rename[old_country_slug,new_country_slug]` to update the `TravelAdviceEdition`s.
    * Run `publishing_api:republish_edition[new_country_slug]` to update the Publishing API.
-   * Run `publishing_api:republish_email_signups:country_edition[country-slug]` to update email subscriptions at `/foreign-travel-advice/<country_slug>/email-signup`
+
 4. Update the search metadata
    * In the [UI](https://travel-advice-publisher.integration.publishing.service.gov.uk/admin), go to the country and create a new edition
    * Tick the "minor update" checkbox and update the `Search title` and `Search description` fields with the updated country name.
    * Save and publish.
+
+5. Run this rake task with the JobRequest system:
+   * Run `publishing_api:republish_email_signups:country_edition[new_country_slug]` to update email subscriptions at `/foreign-travel-advice/<country_slug>/email-signup`
 
 ### 2. Update Worldwide Taxons
 
@@ -131,22 +135,30 @@ Each subscriber list also has a "slug", which appears in the query params of the
 
 ### 6. Update Specialist Publisher
 
-1. Create and deploy pull requests for schemas in publishing api ([example](https://github.com/alphagov/publishing-api/pull/2712)) and Specialist Publisher ([example](https://github.com/alphagov/specialist-publisher/pull/2592)) to support both countries temporarily (during the data migration).
+1. Create and deploy a pull request for Specialist Publisher ([example](https://github.com/alphagov/specialist-publisher/pull/2592)) to support both countries temporarily during the data migration.
 
-2. Run the rake task `publishing_api:publish_finder[finder]` to republish the updated finders:
-   * `export_health_certificates`
-   * `international_development_funds`
+2. (Optionally) Create a rake task which we will use to run all the rake tasks in the following steps. Now that we run rake tasks via the JobRequest system, it can be helpful to create one rake task which runs several rake tasks inside, to reduce the number of Job approvals that you need. [An example temporary rake task](https://github.com/alphagov/specialist-publisher/commit/70d3588da23ac6da3282bc42510cef999855f625) which just runs other rake tasks.
 
-3. Run the rake task `rename_country:all[country_slug,new_country_slug]` to republish all the relevant documents.
+3. Run the rake task to republish any updated finders. At time of writing the ones which contain country names are `export_health_certificates`, `international_development_funds` and `research_for_development_outputs` but you should check which need to be updated and run one publish task for each of them e.g.
+   * `publishing_api:publish_finder[export_health_certificates]`
+   * `publishing_api:publish_finder[international_development_funds]`
+   * `publishing_api:publish_finder[research_for_development_outputs]`
 
-4. Check the country filter options have updated and documents appear with the new country filter set. This could take a few minutes due to the time it takes to republish the finder and all its associated documents.
-   * [Export Health Certificates](https://www.integration.publishing.service.gov.uk/export-health-certificates?cachebust=123).
-   * [International Development Funds](https://www.integration.publishing.service.gov.uk/international-development-funding?cachebust=123).
+4. Run the rake task `rename_country:all[old_country_slug,new_country_slug]` to republish all the relevant documents.
 
-5. Create and deploy another pull request for content schemas in publishing api ([example](https://github.com/alphagov/publishing-api/pull/2713)) and Specialist Publisher ([example](https://github.com/alphagov/specialist-publisher/pull/2593)) to remove support for the old country.
+5. Check the country filter options have updated and documents appear with the new country filter set. This could take a few minutes due to the time it takes to republish the finder and all its associated documents.
+    * [Export Health Certificates](https://www.integration.publishing.service.gov.uk/export-health-certificates?cachebust=123).
+    * [International Development Funds](https://www.integration.publishing.service.gov.uk/international-development-funding?cachebust=123)
+    * [Research for Development Outputs](https://www.integration.publishing.service.gov.uk/research-for-development-outputs?cachebust=123).
 
-6. Re-publish the finders again, as above.
+6. Create and deploy another pull request for Specialist Publisher ([example](https://github.com/alphagov/specialist-publisher/pull/2593)) to remove support for the old country.
 
-7. Run the rake task `data_migration:update_subscriber_list_tag[field,country_slug,new_country_slug]` to update the matching criteria for any subscriber lists in Email Alert API with keys of:
-   * `location`
-   * `destination_country`
+7. Re-publish the finders again, as above.
+
+8. Run the rake task `data_migration:update_subscriber_list_tag[key,old_country_slug,new_country_slug]` to update the matching criteria for any subscriber lists in Email Alert API.
+
+The `key` argument relates to the above finders and the fields(keys) within them. You will need to check the names of the fields which reference a country and run this task once per field and country combination. For example in the above finder schemas the fields used are:
+
+* `destination_country` - in [export_health_certificates.json](https://github.com/alphagov/specialist-publisher/blob/main/lib/documents/schemas/export_health_certificates.json#L931)
+* `location` - in [international_development_funds.json](https://github.com/alphagov/specialist-publisher/blob/main/lib/documents/schemas/international_development_funds.json#L830)
+* `country` - in [research_for_development_outputs.json](https://github.com/alphagov/specialist-publisher/blob/main/lib/documents/schemas/research_for_development_outputs.json#L805)
