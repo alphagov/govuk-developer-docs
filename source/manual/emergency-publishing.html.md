@@ -24,7 +24,7 @@ GOV.UK publishes an emergency banner when there is:
 
 The [GOV.UK Programme Team on-call](https://governmentdigitalservice.pagerduty.com/schedules/PCK3XB2) (also known as the Senior Management Team escalations contact) make the decision as to whether to deploy an emergency banner.
 
-Whilst this used to be a developer task, it is now expected to be actioned by a GDS content designer (from Content Operations if in office hours, or the on-call content person if out of hours).
+This is expected to be actioned by a GDS content designer (from Content Operations if in office hours, or the on-call content person if out of hours).
 The content designer must have GDS Admin permission in Whitehall Publisher in order to deploy the emergency banner.
 
 ## Deploy an emergency banner
@@ -100,14 +100,17 @@ Navigate to one of the following locations in Whitehall Publisher and press the 
 
 ### Background
 
-- The information for the emergency banner is stored in a Redis key as a Ruby
-  hash (key-value map).
+- The information for the emergency banner is stored in the ConfigMap `govuk-apps-emergency-banner` in the
+  EKS Kubernetes cluster. This ConfigMap is automounted on frontend apps as a config file at
+  `/etc/emergency-banner/configmap.yaml`
 - A [controller in
   Whitehall](https://github.com/alphagov/whitehall/blob/main/app/controllers/admin/emergency_banner_controller.rb)
-  sets or removes the Redis key.
+  updates the ConfigMap when a publisher deploys or removes the banner.
+- A Reloader task in the Kubernetes cluster watches the ConfigMap. When it detects a change, it restarts
+  all frontend apps with the configMap mounted.
 - The [govuk_web_banner](https://github.com/alphagov/govuk_web_banners) gem, included in frontend
-  apps, is responsible for reading the data from Redis and rendering the banner into all pages. It
-  caches the result from Redis for up to 60 seconds.
+  apps, is responsible for reading the data from the mounted config file at application bootup and rendering
+  the banner into all pages.
 
 ### The banner is not showing / not clearing
 
@@ -126,8 +129,10 @@ in the frontend rendering apps or in your browser.
      cache](/manual/purge-cache). This
      should not be necessary unless there is a bug or misconfiguration in
      GOV.UK.
-1. [Inspect the Redis key](#inspect-the-redis-key) to check whether the banner
+1. [Inspect the ConfigMap](#inspect-the-configmap) to check whether the banner
    data was stored successfully.
+1. [Inspect the mounted config file](#inspect-the-mounted-config-file) to check whether the banner
+   data was mounted correctly on the frontend apps.
 1. Try forcing a redeploy of the app responsible for rendering the page you're looking at.
 1. Try clearing the frontend memcache. Log into the AWS web console for the
    appropriate environment, find [frontend-memcached-govuk under Elasticache,
@@ -135,33 +140,54 @@ in the frontend rendering apps or in your browser.
    clusters](https://eu-west-1.console.aws.amazon.com/elasticache/home?region=eu-west-1#/memcached/frontend-memcached-govuk)
    and press the Reboot button. The UI will ask you to confirm the request.
 
-### Inspect the Redis key
+### Inspect the ConfigMap
 
-You can query Redis to check whether the banner data has been stored.
+You can query Kubernetes to check whether the banner data has been stored.
 
-1. Open a Rails console for Frontend.
+1. Describe the resource:
 
     ```bash
-    kubectl -n apps exec -it deploy/frontend -- rails c
+    kubectl -n apps describe configmap govuk-apps-emergency-banner
     ```
 
-1. Retrieve the value of the Redis key.
+1. If an emergency banner is active, the Data section of the output should look similar to:
 
-    ```rb
-    Redis.new.hgetall("emergency_banner")
+    ```bash
+    Data
+    ====
+    config.yaml:
+    ----
+    ---
+    deployed: true
+    campaign_class: local-emergency
+    heading: Test Emergency
+    link:
+    link_text:
+    short_description:"
     ```
 
-    If an emergency banner is active, the value should look similar to:
+    If there is no banner, the Data section should look like this:
 
-    ```rb
-    => {"campaign_class"=>"notable-death", "heading"=>"The heading", "short_description"=>"The short description", "link"=>"https://www.gov.uk", "link_text"=>"More information about the emergency"}
+    ```
+    Data
+    ====
+    config.yaml:
+    ----
+    ---
+    deployed: false
     ```
 
-    If there is no banner, the value should be empty:
+### Inspect the mounted config file
 
-    ```rb
-    => {}
+You can query apps to ensure that the mounted config file matches the ConfigMap
+
+1. View `/etc/emergency-banner/config.yaml` on an app
+
+    ```bash
+    kubectl -n apps exec -it deploy/frontend -- more /etc/emergency-banner/config.yaml
     ```
+
+1. The output should resemble the Data section from the ConfigMap
 
 ---
 
