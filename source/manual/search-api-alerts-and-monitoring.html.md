@@ -95,6 +95,24 @@ If the alert was caused by a sudden spike in traffic, use [Kibana][kibana] to in
 and referrers to distinguish legitimate demand, crawlers, bots or an attack. Consider blocking traffic using the CDN/WAF
 where appropriate.
 
+### Generate sitemap alerts
+
+The sitemap is generated every night by the `search-api-generate-sitemap` cronjob. It is important that the sitemap is up to date, as it is used by [govuk-mirror][govuk-mirror] to determine which pages to save. We have the following alerts configured:
+
+- [SearchApiGenerateSitemap][sitemap-critical-alert] (__Critical__) the last successful run of the generate-sitemap cronjob was > 50 hours ago
+- [SearchApiGenerateSitemap][sitemap-warning-alert] (__Warning__) the last successful run of the generate-sitemap cronjob was > 26 hours ago
+
+#### Possible causes and steps to take in the event of a generate sitemap alert being triggered
+
+The generate-sitemap job generates a sitemap from all the documents in the `govuk` index and then uploads the sitemap to an S3 bucket.
+
+If the SearchApiGenerateSitemap warning alert fires you should check the logs for the [search-api-generate-sitemap in Argo][generate-sitemap-in-argo] to see why the job failed and fix any problems.
+
+- were there any connection problems when getting all the documents from the OpenSearch `govuk` index?
+- were there any connection problems uploading the sitemaps to the S3 bucket?
+
+If the SearchApiGenerateSitemap critical alert fires you must re-run the [search-api-generate-sitemap cronjob in Argo][generate-sitemap-in-argo].
+
 ## Monitoring and alerting tools
 
 ### Sentry
@@ -132,3 +150,6 @@ The [GOV.UK Search API v1 Grafana dashboard][search-api-dashboard] visualizes co
 [usage-panel]: https://grafana.eks.production.govuk.digital/d/emvd8hx/gov-uk-search-api-v1?viewPanel=panel-5
 [search-api-resources]: https://github.com/alphagov/govuk-helm-charts/blob/main/charts/app-config/values-production.yaml#L2893-L2899
 [traffic-alert-threshold]: https://github.com/alphagov/govuk-helm-charts/blob/main/charts/monitoring-config/rules/search_api_alerts.yaml#L179
+[sitemap-critical-alert]: https://github.com/alphagov/govuk-helm-charts/blob/main/charts/monitoring-config/rules/search_api_alerts.yaml#L232-L252
+[sitemap-warning-alert]: https://github.com/alphagov/govuk-helm-charts/blob/main/charts/monitoring-config/rules/search_api_alerts.yaml#L211-L231
+[generate-sitemap-in-argo]: https://argo.eks.production.govuk.digital/applications/cluster-services/search-api?view=tree&resource=&orphaned=false&node=batch%2FCronJob%2Fapps%2Fsearch-api-generate-sitemap%2F0
