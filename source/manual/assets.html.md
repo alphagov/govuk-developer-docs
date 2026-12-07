@@ -52,6 +52,33 @@ sequenceDiagram
 </code>
 </pre>
 
+### Network flow for static assets bypassing Fastly
+
+It is often useful to view the live stack without Fastly. The URL path is then prefixed by `www-origin.publishing.service.gov.uk` and the network flow hits router's nginx.
+
+1. User makes a request for `https://www-origin.publishing.service.gov.uk/assets/frontend/example.js` which hits Router's nginx location `/assets` directive
+2. Router's nginx proxies the request to the `govuk-app-assets-production` S3 bucket for `https://govuk-app-assets-production.s3.eu-west-1.amazonaws.com/assets/frontend/example.js`
+3. The `govuk-app-assets-production` S3 bucket retrieves `assets/frontend/example.js` and returns it back to Router's nginx
+4. Router's nginx returns the `assets/frontend/example.js` asset back to the user
+
+<pre lang="mermaid">
+
+<code>
+sequenceDiagram
+    actor User
+    participant nginx as Router nginx
+    participant S3
+
+    User->>nginx:
+    activate nginx
+    nginx->>S3:
+    S3-->>nginx:
+    deactivate nginx
+    nginx-->>User:
+
+</code>
+</pre>
+
 ### Network flow for static assets on the draft stack
 
 The network flow for the [draft stack](/manual/content-preview.html) bypasses Fastly and goes to [authenticating proxy](https://github.com/alphagov/authenticating-proxy/).
@@ -73,6 +100,7 @@ sequenceDiagram
     activate proxy
     proxy->>S3:
     S3-->>proxy:
+    deactivate proxy
     proxy-->>User:
 
 </code>
