@@ -19,10 +19,7 @@ The integration environment should also be updated overnight but this is not hap
 
 ### Special cases
 
-If the token is for:
-
-* `Trade Tariff Admin` or `Trade Tariff Backend`, see [Trade Tariff Admin on the Wiki](https://gov-uk.atlassian.net/wiki/spaces/PLOPS/pages/3155099649/Trade+Tariff+Admin).
-* `Signon API Client (permission and suspension updater)` then the key will rotate automatically and the alert can be ignored.
+If the token is for `Signon API Client (permission and suspension updater)` then the key will rotate automatically and the alert can be ignored.
 
 If the API user is:
 

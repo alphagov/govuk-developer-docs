@@ -14,7 +14,7 @@ The page is managed using a third party service called [Statuspage][sp].
 
 ## Access Statuspage
 
-Login to [manage.statuspage.io][man] with your Google account to post messages.
+Login to [manage.statuspage.io][man] with your Microsoft email address to post messages.
 
 Access to Statuspage is granted manually by [invitation](https://admin.atlassian.com/o/7387b684-a116-15k9-6b37-47cc1ab98c44/users), typically once [permanent Production Admin access](/manual/rules-for-getting-production-access.html) is
 approved and merged to [GOV.UK user reviewer](https://github.com/alphagov/govuk-user-reviewer) repository.
