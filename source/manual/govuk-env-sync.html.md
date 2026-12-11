@@ -11,6 +11,8 @@ Production data is regularly copied to the [staging and integration environments
 
 Staging is overwritten every night, whereas integration is overwritten [every Monday](https://github.com/alphagov/govuk-helm-charts/commit/5afb13081c60a94d487c2a360c4a4ce3cf789b19) (in order to better support content designers, who use the environment for training, so need longer data retention).
 
+The integration search datastore is refreshed separately, every Tuesday at 03:00 Europe/London. This means it can contain the previous week's data from the Monday database refresh until the Tuesday refresh has completed. It can also be up to almost a week behind the latest changes made in integration between refreshes.
+
 ## Troubleshooting
 
 To check whether the env sync has succeeded for a given app and environment, visit the 'db-backup' application in Argo in the relevant environment, and search for the corresponding cronjob (or use the `kubectl` command line). For example, to check Link Checker API on Integration, you could [visit the db-backup application in Argo Integration](https://argo.eks.integration.govuk.digital/applications/db-backup) and check the logs for the latest `db-backup-link-checker-api-postgres` job. Here's how you might do that:
