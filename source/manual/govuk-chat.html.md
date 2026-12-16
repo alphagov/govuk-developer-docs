@@ -24,4 +24,4 @@ There is also a web interface to GOV.UK Chat, which is used by departments for t
 Supporting GOV.UK Chat is the same process as other GOV.UK applications, it is deliberately built to the same standards and conventions as other GOV.UK applications.
 
 However, due to the different programme building and maintaining it, there are some differences to escalation routes. We
-have documented these in a [Google Document](https://docs.google.com/document/d/157tV576o_wtT1cpLfrTrmi69iEpDF3RHMIV0gZ4kXyQ/edit?tab=t.34xblktiym67).
+have documented these in a [Word Document](https://beisgov.sharepoint.com/:w:/r/sites/Aiprog/_layouts/15/Doc.aspx?sourcedoc=%7B59B51BEF-22DA-417B-AFA0-DF27C71555BB%7D&file=GOV.UK%20Chat%20Spring%202026%20Private%20Beta%20Knowledge%20Store.docx&action=default&mobileredirect=true&DefaultItemOpen=1).
