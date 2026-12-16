@@ -1,5 +1,5 @@
 ---
-owner_slack: "#govuk-frontenders"
+owner_slack: "#govuk-ruby-frontenders"
 title: 'Google Tag Manager change process'
 section: Frontend
 layout: manual_layout
@@ -16,7 +16,7 @@ This process exists because some changes in GTM could increase the size of the J
 
 To mitigate this concern a GTM blocklist has been implemented in our [GA4 code](https://github.com/alphagov/govuk_publishing_components/blob/main/app/assets/javascripts/govuk_publishing_components/analytics-ga4/ga4-core.js#L16), specifically preventing `customPixels`, `customScripts`, `html` and `nonGoogleScripts`, which are the most likely cause of JS size increase.
 
-The size of the two scripts involved is also monitored by the [Public Asset Checker](https://govuk-public-asset-checker.herokuapp.com/), a tool built by the GA4 migration team. It monitors the size of [gtm.js](https://govuk-public-asset-checker.herokuapp.com/public_assets/1) and [gtag](https://govuk-public-asset-checker.herokuapp.com/public_assets/2). Daily output is posted to `#govuk-frontenders` including warnings of any significant size increase.
+The size of the two scripts involved is also monitored by the [Public Asset Checker](https://govuk-public-asset-checker.herokuapp.com/), a tool built by the GA4 migration team. It monitors the size of [gtm.js](https://govuk-public-asset-checker.herokuapp.com/public_assets/1) and [gtag](https://govuk-public-asset-checker.herokuapp.com/public_assets/2). Daily output is posted to `#govuk-ruby-frontenders` including warnings of any significant size increase.
 
 ## Change process
 

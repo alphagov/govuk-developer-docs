@@ -1,5 +1,5 @@
 ---
-owner_slack: "#govuk-frontenders"
+owner_slack: "#govuk-ruby-frontenders"
 title: Track frontend performance with SpeedCurve
 parent: "/manual.html"
 layout: manual_layout
@@ -10,4 +10,4 @@ GOV.UK uses [SpeedCurve](https://speedcurve.com/) to track the performance of th
 
 [Technical implementation details](/repos/govuk_publishing_components/real-user-metrics.html).
 
-The Speedcurve account is administered by the frontend community, ask on #govuk-frontenders if you need to know more.
+The Speedcurve account is administered by the frontend community, ask on #govuk-ruby-frontenders if you need to know more.

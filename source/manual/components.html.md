@@ -1,5 +1,5 @@
 ---
-owner_slack: '#govuk-frontenders'
+owner_slack: '#govuk-ruby-frontenders'
 title: The component system
 section: Frontend
 type: learn

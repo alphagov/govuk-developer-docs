@@ -1,5 +1,5 @@
 ---
-owner_slack: "#govuk-frontenders"
+owner_slack: "#govuk-ruby-frontenders"
 title: 'Analytics on GOV.UK'
 section: Frontend
 layout: manual_layout

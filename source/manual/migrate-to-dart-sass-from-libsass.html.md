@@ -1,5 +1,5 @@
 ---
-owner_slack: "#govuk-frontenders"
+owner_slack: "#govuk-ruby-frontenders"
 title: Migrate to Dart Sass from LibSass
 parent: "/manual.html"
 layout: manual_layout
