@@ -1,5 +1,5 @@
 ---
-owner_slack: "#govuk-frontenders"
+owner_slack: "#govuk-ruby-frontenders"
 title: Cookies and sessions in GOV.UK frontend apps
 parent: "/manual.html"
 layout: manual_layout

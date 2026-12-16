@@ -1,5 +1,5 @@
 ---
-owner_slack: "#govuk-frontenders"
+owner_slack: "#govuk-ruby-frontenders"
 title: Track frontend performance with SpeedCurve
 parent: "/manual.html"
 layout: manual_layout

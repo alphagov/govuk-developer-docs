@@ -1,5 +1,5 @@
 ---
-owner_slack: "#govuk-frontenders"
+owner_slack: "#govuk-ruby-frontenders"
 title: How to remove jQuery from JavaScript
 section: Frontend
 layout: manual_layout
@@ -48,7 +48,7 @@ new GOVUK.Modules.nameOfModule(jsElement).init() // JS (new)
 ## Resources
 
 - [youmightnotneedjquery.com](http://youmightnotneedjquery.com/)
-- the `#govuk-frontenders` or `#frontend` slack channels
+- the `#govuk-ruby-frontenders` or `#frontend` slack channels
 
 ## Common problems
 

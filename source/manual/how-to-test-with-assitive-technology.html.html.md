@@ -1,5 +1,5 @@
 ---
-owner_slack: "#govuk-frontenders"
+owner_slack: "#govuk-ruby-frontenders"
 title: How to test with Assistiv Labs
 section: Frontend
 layout: manual_layout
