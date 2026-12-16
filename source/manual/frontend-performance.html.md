@@ -10,4 +10,4 @@ GOV.UK uses [SpeedCurve](https://speedcurve.com/) to track the performance of th
 
 [Technical implementation details](/repos/govuk_publishing_components/real-user-metrics.html).
 
-The Speedcurve account is administered by the frontend community, ask on #govuk-frontenders if you need to know more.
+The Speedcurve account is administered by the frontend community, ask on #govuk-ruby-frontenders if you need to know more.
