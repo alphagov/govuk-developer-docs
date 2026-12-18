@@ -38,7 +38,7 @@ Read the [Zendesk documentation](https://support.zendesk.com/hc/en-us/articles/4
 
 ## Where to triage tickets
 
-Triage to the most applicable area of GOV.UK using the associated macro below. After using the macro, submit the ticket as open. This is also represented visually on the [Zendesk flow diagram](https://docs.google.com/presentation/d/1EotoM2CVtqlnx54Qz5bP7OyIx5c9ji_GptUuymHkBrc/edit).
+Triage to the most applicable area of GOV.UK using the associated macro below. After using the macro, submit the ticket as open. This is also represented visually on the [Zendesk flow diagram](https://beisgov.sharepoint.com/:p:/r/sites/GOVUKTSAndEsc/Shared%20Documents/General/2nd%20line%20and%20incident%20management/2nd%20line/Planning%20and%20delivery/2nd%20Line%20Zendesk%20Triage%20Flow%20Diagram.pptx?d=w1f2da695dd4d4aa2b8860ab19fe82256&csf=1&web=1&e=SdyCZa).
 
 | Zendesk view | Macro for triaging to this view | Responsible for |
 |--------------|---------------------------------|----------|
@@ -48,6 +48,7 @@ Triage to the most applicable area of GOV.UK using the associated macro below. A
 | [data.gov.uk support](https://govuk.zendesk.com/agent/filters/1900002360214) | [Triage to data.gov.uk support](https://govuk.zendesk.com/admin/workspaces/agent-workspace/macros/13813477886620) | data.gov.uk (DGU), CKAN |
 | [GOV.UK Data Support](https://govuk.zendesk.com/agent/filters/13388501247260) | [Triage to GOV.UK Data Support](https://govuk.zendesk.com/admin/workspaces/agent-workspace/macros/13661730061340) | Related links, Google Analytics, GovSearch, etc |
 | [GOV.UK Campaigns Tech Support](https://govuk.zendesk.com/agent/filters/8935249582876) | [Triage to GOV.UK Campaign Support](https://govuk.zendesk.com/admin/workspaces/agent-workspace/macros/13792771654300) | Anything to do with the [campaign platform](https://userguide.campaign.gov.uk/) |
+| - | Ask the user to email the blog editors then close the ticket. See [flow diagram](https://beisgov.sharepoint.com/:p:/r/sites/GOVUKTSAndEsc/Shared%20Documents/General/2nd%20line%20and%20incident%20management/2nd%20line/Planning%20and%20delivery/2nd%20Line%20Zendesk%20Triage%20Flow%20Diagram.pptx?d=w1f2da695dd4d4aa2b8860ab19fe82256&csf=1&web=1&e=SdyCZa) for email address. | Anything to do with blogs |
 
 Most technical tickets are triaged automatically to the correct place via the "trigger rules" in Zendesk - see [Zendesk triggers for technical GOV.UK groups](#zendesk-triggers-for-technical-govuk-groups). If no specific trigger rule has been configured, tickets go straight to GDS's User Support team, who then triage tickets on to other teams where appropriate.
 
