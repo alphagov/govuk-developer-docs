@@ -46,7 +46,7 @@ Optional:
 After your shift:
 
 - Complete the tech support [feedback form](https://forms.gle/6k5YfDqbQyeXTXYs7)
-- Get paid. Follow the [documented process on the GDS Wiki](https://sites.google.com/digital.cabinet-office.gov.uk/the-gds-wiki/info-for-employees/gds-guides/miscellaneous/out-of-hours-allowance)
+- Get paid. Follow the [documented process](https://beisgov.sharepoint.com/sites/GDS/SitePages/Out-of-hours-allowance.aspx)
 
 ## When are you added to the on-call rota?
 
