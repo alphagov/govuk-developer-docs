@@ -18,7 +18,7 @@ being phased out in favour of GOV.UK Notify.
 We have three main services on GOV.UK Notify (nine in total as we have a service
 for each environment):
 
-- **[GOV.UK Emails]**
+- **[GOV.UK Email]**
 
   This service is used by Email Alert API only. It's used to send public-facing
   email updates about pieces of content on GOV.UK. It's our biggest sender of
@@ -33,6 +33,12 @@ for each environment):
   emails for our applications. We set our rate slightly below that at 21,600
   requests per second in the [SendEmailJob][SendEmailJob]. If you wish to
   double check these figures you could ask in their slack channel #govuk-notify.
+
+  - **[GOV.UK Email (Integration)]** and **[GOV.UK Email (Staging)]**
+
+  These services are used to test emails sent by the Email Alert API in
+  integration and staging. Access is typically only needed by the team that owns
+  the Email Alert API.
 
 - **[GOV.UK Publishing]**
 
@@ -64,7 +70,7 @@ for each environment):
 
 You'll need to use your own account, which should have been created as part of [getting production admin access](/manual/rules-for-getting-production-access.html#production-admin-access).
 
-If you lack an account, ask your tech lead or a [GOV.UK Senior Tech member](/manual/ask-for-help.html#contact-senior-tech) to invite you to the relevant services.
+If you lack an account, ask your tech lead or a [GOV.UK Senior Tech member](/manual/ask-for-help.html#contact-senior-tech) to invite you to the relevant services or request to join the service via the [Notify website](https://www.notifications.service.gov.uk/join-a-service/choose).
 
 For those with integration admin, give access to the following with 'See dashboard' permission only:
 
@@ -73,7 +79,7 @@ For those with integration admin, give access to the following with 'See dashboa
 For those with production deploy, give access to the following with 'See dashboard' permission only:
 
 - [GOV.UK]
-- [GOV.UK Emails]
+- [GOV.UK Email]
 - [GOV.UK Publishing]
 - [GOV.UK Publishing Integration]
 - [GOV.UK Publishing Staging]
@@ -81,15 +87,12 @@ For those with production deploy, give access to the following with 'See dashboa
 For those with production admin, give access to the following with all permissions except 'Manage settings, team and usage':
 
 - [GOV.UK]
-- [GOV.UK Emails]
+- [GOV.UK Email]
 - [GOV.UK Publishing]
 - [GOV.UK Publishing Integration]
 - [GOV.UK Publishing Staging]
 
 Members of Senior Tech and Technical Leads are also given the 'Manage settings, team and usage' permission.
-
-For the `GOV.UK Email (Integration)` and `GOV.UK Email (Staging)` applications, the administrator accounts
-are [email-alert-api-integration@digital.cabinet-office.gov.uk](https://groups.google.com/a/digital.cabinet-office.gov.uk/g/email-alert-api-integration) and [email-alert-api-staging@digital.cabinet-office.gov.uk](https://groups.google.com/a/digital.cabinet-office.gov.uk/g/email-alert-api-staging) respectively. To gain access you will need to be a member of the appropriate group.
 
 ## Rotating API Keys
 
@@ -133,7 +136,9 @@ service use a team-only API key with the same restriction; only Signon has a
 live key.
 
 [GOV.UK]: https://www.notifications.service.gov.uk/services/ca5ec9d0-3074-4495-bb15-dd6cf176d7ce
-[GOV.UK Emails]: https://www.notifications.service.gov.uk/services/539d63a1-701d-400d-ab11-f3ee2319d4d4
+[GOV.UK Email]: https://www.notifications.service.gov.uk/services/539d63a1-701d-400d-ab11-f3ee2319d4d4
+[GOV.UK Email (Integration)]: https://www.notifications.service.gov.uk/services/a4b5303c-bea0-4aa7-b3bd-7e5f1d25ff65
+[GOV.UK Email (Staging)]: https://www.notifications.service.gov.uk/services/ecfc7e2f-5145-45a6-9413-5d9b6e813ea9
 [GOV.UK Publishing]: https://www.notifications.service.gov.uk/services/a4b5303c-bea0-4aa7-b3bd-7e5f1d25ff65
 [GOV.UK Publishing Integration]: https://www.notifications.service.gov.uk/services/51c6b7b7-f7dc-421c-9105-7b73774cfb43
 [GOV.UK Publishing Staging]: https://www.notifications.service.gov.uk/services/bc3f82d4-3125-40d2-9f33-1486e91c55ab
