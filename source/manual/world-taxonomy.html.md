@@ -8,7 +8,7 @@ type: learn
 related_repos: [content-tagger]
 ---
 
-GOV.UK aims to organise content with a single taxonomy, [the topic taxonomy][topic-taxonomy], however due to legacy reasons there is a disassociated branch of this taxonomy known as the world taxonomy. The world taxonomy is used to tag guidance to particular world locations, for example [Latvia: doctors][latvia-doctors] is content tagged to the [Living in Latvia][live-latvia] section of the world taxonomy. The full list of world location pages can be seen on <https://www.gov.uk/world>.
+GOV.UK aims to organise content with a single taxonomy, [the topic taxonomy][topic-taxonomy], however due to legacy reasons there is a disassociated branch of this taxonomy known as the world taxonomy. The very [existence of the world taxonomy is considered technical debt][world-taxon-tech-debt]. The world taxonomy is used to tag guidance to particular world locations, for example [Latvia: doctors][latvia-doctors] is content tagged to the [Living in Latvia][live-latvia] section of the world taxonomy. The full list of world location pages can be seen on <https://www.gov.uk/world>.
 
 For each world location in the world taxonomy there are a number of consistent child entities such as [Passports][passports-nz], [Trade and Invest][trade-lt], [Coming to the UK][coming-uk], etc. This varies for some place, for example [Syria][syria]. There are also generic versions of the world location child pages that aren't tailored to a specific location, for example [Passports][passports] and [Trade and Invest][trade].
 
@@ -24,6 +24,7 @@ You can view the hierarchy of the world taxonomy in [content-tagger][taxon-tree]
 [trade]: https://www.gov.uk/world/trade-and-invest
 [passports]: https://www.gov.uk/world/passports-and-emergency-travel-documents
 [taxon-tree]: https://content-tagger.integration.publishing.service.gov.uk/taxons/91b8ef20-74e7-4552-880c-50e6d73c2ff9
+[world-taxon-tech-debt]: https://gov-uk.atlassian.net/jira/browse/PTD-158
 
 ## Differences between topic taxonomy and world taxonomy
 
@@ -51,7 +52,7 @@ Any application that either tags content to taxons or pulls taxons out of the Pu
 
 The rules regarding which departments and document types world taxons apply to are only enforced by Whitehall, not by content-tagger, meaning that these rules are not applied uniformly.
 
-There is a [world location][world-location] format that was the predecessor to the world taxon pages. When the world taxonomy was introduced, these pages were relegated from e.g. `/world/spain` to `/world/spain/news`. They are still used for a number of things: [atom feed][atom-feed], tagging in Whitehall, rendering the [world page][world-page]. Being also about the world puts them in conflict with world taxons, and has become a source of [technical debt][world-tech-debt]. Any changes to the actual locations in the world need to be applied to both world locations and the world taxonomy.
+There is a [world location][world-location] format that was the predecessor to the world taxon pages. When the world taxonomy was introduced, these pages were relegated from e.g. `/world/spain` to `/world/spain/news`. They are still used for a number of things: [atom feed][atom-feed], tagging in Whitehall, rendering the [world page][world-page]. Being also about the world puts them in conflict with world taxons, and has become a source of [technical debt][two-worlds-tech-debt]. Any changes to the actual locations in the world need to be applied to both world locations and the world taxonomy.
 
 Content associated with a world location is tagged to the previous concept of a world location rather than a world taxon. For example [Information and events for UK nationals living in Portugal][portugal-info] has [no links][] to [Portugal][] and instead is linked to the now defunct Portugal world location. The consequence of this is that web links need to be [created based on the old world location concepts title][create-link] (which is a fragile process that needs manual overrides when it breaks) and that these content relationships cannot be mapped in data-science tooling without understanding this quirk.
 
@@ -71,7 +72,7 @@ The [/world][] page is unconventional for GOV.UK as it is not represented by a c
 [/world]: https://gov.uk/world
 [rendered by Whitehall]: https://github.com/alphagov/whitehall/blob/79515433a97f799a5f78f3410f5d598004bd91f2/config/routes.rb#L56
 [/world/all]: https://gov.uk/api/content/world/all
-[world-tech-debt]: https://trello.com/c/G5uIcKn3/176-govuk-has-two-conflicting-ways-of-representing-a-location-in-the-world
+[two-worlds-tech-debt]: https://gov-uk.atlassian.net/jira/browse/PTD-61
 
 ## History
 
